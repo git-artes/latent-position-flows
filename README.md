@@ -4,6 +4,10 @@ Code for the paper (in preparation). A flow-matching model learns the distributi
 population of graphs. Each generated embedding is denoised with Tweedie's formula, using the flow's own score and the
 RDPG central limit theorem for the noise, and edges are then drawn as independent Bernoulli variables.
 
+<p align="center">
+  <img src="assets/method.png" width="100%" alt="The method in five steps: training graphs, their spectral embeddings, a flow from Gaussian noise to a new embedding, denoising, and the generated graph.">
+</p>
+
 ## Setup
 Python 3.12 and one CUDA GPU.
 ```bash
@@ -48,6 +52,7 @@ Network, training length and d were chosen on held-out training graphs (`bash re
 | `scripts/eps_sensitivity.py` | the two denoisers (exact, stronger shrinkage) and the study on eps |
 | `scripts/select_pipeline.py`, `scripts/dsweep_rule.py` | selection on held-out training graphs |
 | `scripts/paper_tables.py` | paper tables |
+| `CLAUDE.md` | notes for developers: naming, rules, checks |
 | `baselines/` | commits and changes for DeFoG and GGSD; `scripts/real_diffeocfm.py` for DiffeoCFM |
 
 ## License
