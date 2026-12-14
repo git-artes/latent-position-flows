@@ -1,0 +1,50 @@
+{
+  "abide": {
+    "net": "long",
+    "steps": 80000,
+    "decoder": "tw-0.2-all-0",
+    "val_score": 0.9622182627657595
+  },
+  "taxi100": {
+    "net": "base",
+    "steps": 80000,
+    "decoder": "tw-0.1-ase-0",
+    "val_score": 0.4052618034447655
+  },
+  "t3": {
+    "net": "base",
+    "steps": 30000,
+    "decoder": "gmm",
+    "val_score": 0.14957483000436175
+  },
+  "famspmid": {
+    "net": "large",
+    "steps": 3000,
+    "decoder": "tw-0.1-all-1",
+    "val_score": 0.17727571405169826
+  },
+  "t3da": {
+    "net": "base",
+    "steps": 30000,
+    "decoder": "tw-0.1-all-1",
+    "val_score": 0.14605002244617618
+  },
+  "t3eq": {
+    "net": "base",
+    "steps": 30000,
+    "decoder": "gmm",
+    "val_score": 0.14686327372279415
+  },
+  "famspmidda": {
+    "net": "base",
+    "steps": 30000,
+    "decoder": "tw-0.1-all-1",
+    "val_score": 0.1428996763275621
+  },
+  "famspmideq": {
+    "net": "base",
+    "steps": 30000,
+    "decoder": "tw-0.1-all-1",
+    "val_score": 0.1727824506666857
+  }
+}

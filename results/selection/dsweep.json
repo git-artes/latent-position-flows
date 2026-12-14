@@ -1,0 +1,12 @@
+{
+ "abide": {
+  "best": 12,
+  "paired": 12,
+  "unpaired": 7
+ },
+ "taxi100": {
+  "best": 5,
+  "paired": 5,
+  "unpaired": 4
+ }
+}

@@ -1,0 +1,61 @@
+diff --git a/src/analysis/spectre_utils.py b/src/analysis/spectre_utils.py
+index d01c6f9..9a2530e 100644
+--- a/src/analysis/spectre_utils.py
++++ b/src/analysis/spectre_utils.py
+@@ -3,7 +3,10 @@
+ # Adapted from https://github.com/lrjconan/GRAN/ which in turn is adapted from https://github.com/JiaxuanYou/graph-generation
+ #
+ ###############################################################################
+-import graph_tool.all as gt
++try:  # ase-fm (2026-12-05): optional, only used for SBM validity
++    import graph_tool.all as gt
++except ImportError:
++    gt = None
+ 
+ ##Navigate to the ./util/orca directory and compile orca.cpp
+ # g++ -O2 -std=c++11 -o orca orca.cpp
+diff --git a/src/main.py b/src/main.py
+index 82a5a49..e9bc671 100644
+--- a/src/main.py
++++ b/src/main.py
+@@ -2,7 +2,10 @@ import os
+ import pathlib
+ import warnings
+ 
+-import graph_tool
++try:  # ase-fm (2026-12-05): optional, only used for SBM validity
++    import graph_tool  # noqa
++except ImportError:
++    graph_tool = None
+ import torch
+ 
+ torch.cuda.empty_cache()
+@@ -32,6 +35,8 @@ def main(cfg: DictConfig):
+         "comm20",
+         "planar",
+         "tree",
++        "abide",      # ase-fm baselines (2026-12-05): our real populations, data prepared by scripts/prepare_defog_data.py
++        "taxi100",
+     ]:
+         from analysis.visualization import NonMolecularVisualization
+         from datasets.spectre_dataset import (
+@@ -54,6 +59,10 @@ def main(cfg: DictConfig):
+             sampling_metrics = PlanarSamplingMetrics(datamodule)
+         elif dataset_config["name"] == "tree":
+             sampling_metrics = TreeSamplingMetrics(datamodule)
++        elif dataset_config["name"] in ["abide", "taxi100"]:
++            from analysis.spectre_utils import SpectreSamplingMetrics
++            sampling_metrics = SpectreSamplingMetrics(datamodule, compute_emd=False,
++                                                      metrics_list=["degree", "clustering", "spectre"])
+         else:
+             raise NotImplementedError(
+                 f"Dataset {dataset_config['name']} not implemented"
+@@ -216,6 +225,8 @@ def main(cfg: DictConfig):
+             dirpath=f"checkpoints/{cfg.general.name}",
+             filename="{epoch}",
+             save_top_k=-1,
++            save_last=True,  # ase-fm (2026-12-05): keep last.ckpt every epoch (periodic saving is tied to val sampling)
++            save_on_train_epoch_end=True,  # ase-fm: otherwise PL saves only after validation, which we switch off
+             every_n_epochs=cfg.general.sample_every_val
+             * cfg.general.check_val_every_n_epochs,
+         )

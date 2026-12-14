@@ -1,0 +1,63 @@
+{
+  "seed": 0,
+  "dataset": {
+    "type": "file",
+    "path": "data_real/taxi_green_boro_top100_k1.npz",
+    "train_split": "train",
+    "test_split": "test"
+  },
+  "d": 12,
+  "num_train": 10000,
+  "num_test": 512,
+  "gauge": "raw",
+  "method": "flow",
+  "denoise": null,
+  "train": {
+    "steps": 80000,
+    "lr": 0.0003,
+    "sigma": "auto",
+    "coupling": "independent",
+    "alternations": 5,
+    "minibatch_ot": false,
+    "augment": false,
+    "lam_bce": 0.0,
+    "t_dist": "uniform",
+    "ema": 0.999,
+    "log_every": 200,
+    "grad_clip": 1.0,
+    "batch_size": 32
+  },
+  "eval": {
+    "num_samples": 32,
+    "steps": [
+      16
+    ],
+    "solver": "heun",
+    "sample_batch": 32,
+    "novelty": true,
+    "novelty_max_query": 32,
+    "novelty_prefilter": 16,
+    "block_k": null,
+    "unbiased_mmd": true
+  },
+  "model": {
+    "type": "naive",
+    "hidden": 64,
+    "layers": 4,
+    "num_ids": 100,
+    "aligned": true
+  },
+  "name": "real/select_taxid12_base_v0",
+  "align": {
+    "type": "procrustes",
+    "init": "mean_ase",
+    "tol": 1e-10,
+    "rounds": 1000
+  },
+  "val": {
+    "frac": 0.25,
+    "seed": 0,
+    "every": 1000,
+    "ckpt_every": 40000
+  }
+}

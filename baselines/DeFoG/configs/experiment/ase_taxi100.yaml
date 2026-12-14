@@ -1,0 +1,33 @@
+# @package _global_
+# ase-fm baseline (2026-12-05): DeFoG's SBM settings; periodic validation sampling off (final evaluation only)
+general:
+    name : 'ase_taxi100'
+    gpus : 1
+    wandb: 'disabled'
+    resume: null
+    test_only: null
+    check_val_every_n_epochs: 100000
+    sample_every_val: 1000
+    samples_to_generate: 8
+    samples_to_save: 2
+    chains_to_save: 0
+    final_model_samples_to_generate: 512
+    final_model_samples_to_save: 4
+    final_model_chains_to_save: 0
+    sample_steps: 1000
+    save_samples: True
+train:
+    n_epochs: 3
+    batch_size: 32
+    save_model: True
+    progress_bar: false
+sample:
+    time_distortion: 'identity'
+    omega: 0
+    eta: 0
+model:
+    transition: 'absorbfirst'
+    n_layers: 8
+    rrwp_steps: 20
+    hidden_mlp_dims: { 'X': 128, 'E': 64, 'y': 128 }
+    hidden_dims: { 'dx': 256, 'de': 64, 'dy': 64, 'n_head': 8, 'dim_ffX': 256, 'dim_ffE': 64, 'dim_ffy': 256 }

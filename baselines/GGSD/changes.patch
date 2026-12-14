@@ -1,0 +1,13 @@
+diff --git a/dataset/load_data_generated.py b/dataset/load_data_generated.py
+index 1ad7143..1c1b6fd 100644
+--- a/dataset/load_data_generated.py
++++ b/dataset/load_data_generated.py
+@@ -176,0 +177,8 @@ class LaplacianDatasetNX(Dataset):
++        # ase_fm patch (2026-12-06): fixed splits written by scripts/prepare_ggsd_data.py (train = our training graphs,
++        # val = 32 copies of training graphs, test = our held-out graphs) instead of the random 64/16/20 split
++        if os.path.isfile(ds_filename + '.split.json'):
++            import json
++            _sp = json.load(open(ds_filename + '.split.json'))
++            train_train_set, train_val_set, test_set = [torch.tensor(_sp[k]) for k in ("train_train", "train_val", "test")]
++            train_set = train_train_set
++

@@ -1,0 +1,71 @@
+{
+  "seed": 0,
+  "dataset": {
+    "type": "dcsbm_aligned",
+    "n": 64,
+    "k": 2,
+    "p_in": [
+      0.3,
+      0.7
+    ],
+    "p_out": [
+      0.02,
+      0.2
+    ],
+    "theta": [
+      0.5,
+      1.0
+    ],
+    "theta_seed": 12345,
+    "templates": 3,
+    "switch": 0.25
+  },
+  "d": 2,
+  "num_train": 1024,
+  "num_test": 512,
+  "gauge": "raw",
+  "method": "flow",
+  "denoise": null,
+  "train": {
+    "steps": 30000,
+    "lr": 0.0003,
+    "sigma": "auto",
+    "coupling": "independent",
+    "alternations": 5,
+    "minibatch_ot": false,
+    "augment": false,
+    "lam_bce": 0.0,
+    "t_dist": "uniform",
+    "ema": 0.999,
+    "log_every": 200,
+    "grad_clip": 1.0,
+    "batch_size": 32
+  },
+  "eval": {
+    "num_samples": 512,
+    "steps": [
+      16,
+      64
+    ],
+    "solver": "heun",
+    "sample_batch": 32,
+    "novelty": true,
+    "novelty_max_query": 32,
+    "novelty_prefilter": 16,
+    "block_k": null
+  },
+  "model": {
+    "type": "naive",
+    "hidden": 64,
+    "layers": 4,
+    "num_ids": 64,
+    "aligned": true
+  },
+  "name": "identity/final_t3_s0",
+  "align": {
+    "type": "procrustes",
+    "init": "mean_ase",
+    "tol": 1e-10,
+    "rounds": 1000
+  }
+}
